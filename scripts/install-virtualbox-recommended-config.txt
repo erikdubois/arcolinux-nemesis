@@ -49,7 +49,7 @@ Module troubleshooting
 ----------------------
 If a VM refuses to start with "VT-x/AMD-V not available" or "vboxdrv not loaded":
   - Enable VT-x/AMD-V (virtualization) in the host BIOS/UEFI
-  - sudo modprobe vboxdrv vboxnetadp vboxnetflt
+  - sudo modprobe -a vboxdrv vboxnetadp vboxnetflt
   - After a kernel update, the DKMS modules rebuild automatically; reboot if a
     VM still won't start
   - Check membership: groups   (vboxusers must be listed, after re-login)

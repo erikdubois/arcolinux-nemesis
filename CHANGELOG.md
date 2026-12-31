@@ -33,6 +33,20 @@
 **Files Modified.**
 - `scripts/install-lamp.sh`, `CHANGELOG.md`
 
+### Virtual machines: the app instead of an automatic install
+
+**What Changed.** The pipeline no longer installs QEMU and VirtualBox on every real computer. It installs Virtual Machine Tweak Tool, which sets up either one with a click when you want it. On Kiro the app is already there, so nothing is added.
+
+**Technical Details.**
+- `virtual-machine-tweak-tool` is in the list of `101-install-kiro-packages.sh`; `pacman --needed` skips it where it is installed.
+- `930-real-metal.sh` no longer copies the VirtualBox template to `~/VirtualBox VMs`. It still sets the screen resolution inside a virtual machine.
+- `scripts/install-qemu.sh` and `scripts/install-virtualbox-for-linux.sh` stay for the menu. The VirtualBox one now uses `modprobe -a`: without it only `vboxdrv` was loaded, and the two network modules came after a reboot.
+
+**Files Modified.**
+- `0-current-choices.sh`, `101-install-kiro-packages.sh`, `personal/930-real-metal.sh`, `test-validation.sh`
+- `scripts/install-virtualbox-for-linux.sh`, `scripts/install-virtualbox-recommended-config.txt`, `CHANGELOG.md`
+- `personal/940-virtual-machines.sh`, `personal/install-qemu.sh`, `personal/install-virtualbox-for-linux.sh` (removed)
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

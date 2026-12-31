@@ -635,13 +635,6 @@ for pattern in "900-*" "910-*" "920-*" "930-*"; do
     done
 done
 
-# 940 only runs on real metal; its work lives in the two installers it calls.
-if is_virtual_machine; then
-    echo -e "${YELLOW}Skipping 940 virtualization (running inside a VM)${NC}"
-else
-    ALL_SCRIPTS+=("${PERSONAL_DIR}/install-qemu.sh" "${PERSONAL_DIR}/install-virtualbox-for-linux.sh")
-fi
-
 for pattern in "990-skel*" "999-last*"; do
     for script in "${PERSONAL_DIR}"/${pattern}; do
         [[ -f "$script" ]] && ALL_SCRIPTS+=("$script")

@@ -79,80 +79,36 @@ get_virtualization_type_portable() {
     esac
 }
 
-handle_virtualbox_template() {
+set_vm_screen_resolution() {
     result=$(get_virtualization_type_portable)
-    template_dir="$SETTINGS_DIR/virtualbox-template"
-    vm_dir="$HOME/VirtualBox VMs"
 
     log_section "Virtualization detection"
     printf 'Result: %s\n\n' "$result"
 
     if [ "$result" = "none" ]; then
-        # 940 installs no VirtualBox on a Wayland-only system, so a template would be useless there.
-        if ! ls /usr/share/xsessions/*.desktop >/dev/null 2>&1 \
-            && ls /usr/share/wayland-sessions/*.desktop >/dev/null 2>&1; then
-            log_warn "Only Wayland sessions found - skipping VirtualBox template"
-            return 0
-        fi
-
-        log_section "Real hardware detected - installing VirtualBox template"
-
-        if [ ! -d "$template_dir" ]; then
-            log_warn "Template directory not found: $template_dir"
-            return 1
-        fi
-
-        mkdir -p "$vm_dir" || {
-            log_warn "Failed to create directory: $vm_dir"
-            return 1
-        }
-
-        cp -rf "$template_dir/." "$vm_dir/" || {
-            log_warn "Failed to copy VirtualBox template files"
-            return 1
-        }
-
-        cd "$vm_dir" || {
-            log_warn "Failed to enter directory: $vm_dir"
-            return 1
-        }
-
-        if [ -f "$vm_dir/template.tar.gz" ]; then
-            tar -xzf "$vm_dir/template.tar.gz" || {
-                log_warn "Failed to extract template.tar.gz"
-                return 1
-            }
-            rm -f "$vm_dir/template.tar.gz" || {
-                log_warn "Failed to remove template.tar.gz"
-                return 1
-            }
-        else
-            log_warn "template.tar.gz not found in $vm_dir"
-        fi
-    else
-        log_warn "Virtual machine detected - skipping VirtualBox template"
-        log_warn "Template not copied over"
-        log_warn "We will set your screen resolution with xrandr"
-
-        if ! command -v xrandr >/dev/null 2>&1; then
-            log_warn "xrandr not found"
-            return 0
-        fi
-
-        output=$(xrandr | awk '/ connected primary/ {print $1; exit} / connected/ {print $1; exit}')
-
-        if [ -z "$output" ]; then
-            log_warn "No connected display found"
-            return 0
-        fi
-
-        xrandr --output "$output" --primary --mode 1920x1080 --pos 0x0 --rotate normal || {
-            log_warn "Failed to apply xrandr settings to $output"
-            return 1
-        }
-
-        printf 'Display settings applied to output: %s\n' "$output"
+        return 0
     fi
+
+    log_warn "Virtual machine detected - we will set your screen resolution with xrandr"
+
+    if ! command -v xrandr >/dev/null 2>&1; then
+        log_warn "xrandr not found"
+        return 0
+    fi
+
+    output=$(xrandr | awk '/ connected primary/ {print $1; exit} / connected/ {print $1; exit}')
+
+    if [ -z "$output" ]; then
+        log_warn "No connected display found"
+        return 0
+    fi
+
+    xrandr --output "$output" --primary --mode 1920x1080 --pos 0x0 --rotate normal || {
+        log_warn "Failed to apply xrandr settings to $output"
+        return 1
+    }
+
+    printf 'Display settings applied to output: %s\n' "$output"
 }
 
 remove_vm_software_if_real_hardware() {
@@ -206,7 +162,7 @@ configure_gnupg_keyserver() {
     log_info "Keyserver configured: $keyserver_line"
 }
 
-handle_virtualbox_template
+set_vm_screen_resolution
 remove_vm_software_if_real_hardware
 configure_gnupg_keyserver
 

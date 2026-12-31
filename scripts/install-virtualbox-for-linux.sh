@@ -62,7 +62,7 @@ main() {
 
     log_subsection "Loading VirtualBox kernel modules"
     printf 'vboxdrv\nvboxnetadp\nvboxnetflt\n' | sudo tee /etc/modules-load.d/virtualbox.conf > /dev/null
-    sudo modprobe vboxdrv vboxnetadp vboxnetflt
+    sudo modprobe -a vboxdrv vboxnetadp vboxnetflt
 
     ############################################################################################################
     # User group
