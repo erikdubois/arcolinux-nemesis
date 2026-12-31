@@ -80,6 +80,16 @@
 - `scripts/install-virtualbox-for-linux.sh`, `scripts/install-virtualbox-recommended-config.txt` (removed)
 - `personal/settings/qemu-template/`, `personal/settings/virtualbox-template/` (removed)
 
+### Personal fish aliases stay off
+
+**What Changed.** Step 900 no longer switches on seven personal fish aliases. One of them, `undopush`, force-pushes, and most of the others already exist in Kiro under another name.
+
+**Technical Details.**
+- The step edited `/usr/share/kiro/fish/parts/40-aliases.fish`, a file of the package `kiro-fish-config`. The lines are still in it, commented out, for who wants one.
+
+**Files Modified.**
+- `personal/900-install-personal-settings-folders.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
