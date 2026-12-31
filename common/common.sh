@@ -272,6 +272,23 @@ remove_matching_packages() {
     done
 }
 
+# Remove a kernel and its headers, but only when another kernel is installed:
+# without one the machine has nothing left to boot. Every Arch kernel package
+# ships /usr/lib/modules/<version>/pkgbase holding its package name.
+remove_kernel_unless_last() {
+    local kernel="$1"
+    local file
+
+    for file in /usr/lib/modules/*/pkgbase; do
+        if [[ "$(<"${file}")" != "${kernel}" ]]; then
+            remove_matching_packages "${kernel}" "${kernel}-headers"
+            return 0
+        fi
+    done
+
+    log_warn "No other kernel than ${kernel} found - not removing ${kernel}"
+}
+
 remove_matching_packages_deps() {
     local pkg installed
     # Capture once into a variable: piping pacman -Qq straight into grep -q lets

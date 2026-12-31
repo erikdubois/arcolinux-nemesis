@@ -2,6 +2,17 @@
 
 ## 2026.12.31
 
+### The last kernel is never removed
+
+**What Changed.** `0-current-choices.sh` removes `linux-zen` and `linux-lts` only when another kernel is installed. Before, a machine with `linux-lts` as its only kernel was left with nothing to boot.
+
+**Technical Details.**
+- New helper `remove_kernel_unless_last` in `common/common.sh`. It reads `/usr/lib/modules/*/pkgbase`, which every Arch kernel package ships, so any other kernel counts, `linux-cachyos` included.
+- With only `linux-zen` and `linux-lts` installed, zen goes and lts stays.
+
+**Files Modified.**
+- `0-current-choices.sh`, `common/common.sh`, `CLAUDE.md`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

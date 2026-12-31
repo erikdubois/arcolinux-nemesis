@@ -88,6 +88,7 @@ Setting `DEBUG=true` before running causes the pipeline to pause before each sec
 - `install_packages pkg...` — pacman -S --needed
 - `remove_packages pkg...` — only removes if installed
 - `remove_matching_packages pkg...` — removes with deps (Rs)
+- `remove_kernel_unless_last kernel` — removes a kernel + headers, only when another kernel is installed
 - `remove_matching_packages_deps pkg...` — removes with deps+orphans (Rns)
 - `remove_matching_packages_deps_dd pkg...` — force remove ignoring deps (Rdd)
 - `pkg_installed pkg` — boolean check via `pacman -Q`
