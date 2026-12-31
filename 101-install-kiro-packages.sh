@@ -17,6 +17,7 @@
 #   shells, variety-config, xfce, powermenu, plymouth-theme-kiro-logo
 # - Kiro apps used to build/run Kiro: iso-builder, assistant, news
 # - Virtual Machine Tweak Tool: sets up QEMU or VirtualBox when the user wants it (already on Kiro)
+# - Gaming Tweak Tool: gets Steam working when the user wants it (already on Kiro)
 # - Kiro TWM Tweak Tool: only when there is an X11 session
 # - Kiro icon themes: neo-candy variants (arc, arc-mint-grey/red, qogir, tela) and papirus-dark-tela variants
 # - kiro-system-files installed separately (dry-run + guarded) since it overwrites /etc and may conflict
@@ -46,6 +47,7 @@ install_kiro_packages() {
         kiro-variety-config
         kiro-powermenu
         virtual-machine-tweak-tool
+        gaming-tweak-tool
     )
 
     # KIROTUX ships variants that conflict with these Kiro packages. pacman --noconfirm

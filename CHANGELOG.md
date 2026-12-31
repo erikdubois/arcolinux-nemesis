@@ -57,6 +57,16 @@
 **Files Modified.**
 - `101-install-kiro-packages.sh`, `test-validation.sh`, `CHANGELOG.md`
 
+### Gaming Tweak Tool is installed too
+
+**What Changed.** `101-install-kiro-packages.sh` also installs the free Gaming Tweak Tool, which gets Steam working on Arch Linux: multilib, the matching 32-bit drivers and Steam.
+
+**Technical Details.**
+- Only the app is installed. Steam and the drivers come when you click for them.
+
+**Files Modified.**
+- `101-install-kiro-packages.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
