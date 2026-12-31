@@ -30,7 +30,16 @@
         emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
         violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
         rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        orange:  { ink: '#9a3412', 200: '254 215 170', 300: '253 186 116', 400: '251 146 60',  500: '249 115 22' },
+        lime:    { ink: '#3f6212', 200: '217 249 157', 300: '190 242 100', 400: '163 230 53',  500: '132 204 22' },
+        cyan:    { ink: '#155e75', 200: '165 243 252', 300: '103 232 249', 400: '34 211 238',  500: '6 182 212'  },
+        pink:    { ink: '#9d174d', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153' },
+        silver:  { ink: '#334155', 200: '241 245 249', 300: '226 232 240', 400: '203 213 225', 500: '148 163 184' },
+        dawn:    { ink: '#3f4a66', 200: '211 218 235', 300: '178 188 214', 400: '143 156 191', 500: '86 98 130'   }, // the colour of the Arc-Dawn theme
+        mauve:   { ink: '#574466', 200: '226 215 234', 300: '203 186 215', 400: '178 156 194', 500: '115 95 130'  },
       };
+
+      const DEEP = ['dawn', 'mauve']; // dark colours: white text on a filled button, see css/style.css
 
       function applyAccent(name) {
         const p = PALETTES[name];
@@ -38,6 +47,7 @@
         for (const [k, v] of Object.entries(p)) {
           document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
         }
+        document.documentElement.classList.toggle('accent-deep', DEEP.includes(name));
         try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
         document.querySelectorAll('[data-accent]').forEach(btn => {
           btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
@@ -93,12 +103,19 @@
               </svg>
             </button>
             <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
-              <div class="flex items-center gap-1.5" role="group" aria-label="Accent color">
-                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+              <div class="grid w-max grid-cols-6 gap-2" role="group" aria-label="Accent color">
                 <button type="button" data-accent="gold"    aria-label="Gold accent"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="orange"  aria-label="Orange accent"  style="background-color: #fb923c" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
                 <button type="button" data-accent="rose"    aria-label="Rose accent"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="pink"    aria-label="Pink accent"    style="background-color: #f472b6" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="mauve"   aria-label="Mauve accent"   style="background-color: #735f82" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="cyan"    aria-label="Cyan accent"    style="background-color: #22d3ee" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="lime"    aria-label="Lime accent"    style="background-color: #a3e635" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="silver"  aria-label="Silver accent"  style="background-color: #cbd5e1" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="dawn"    aria-label="Arc-Dawn accent" style="background-color: #566282" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
               </div>
             </div>
           </div>

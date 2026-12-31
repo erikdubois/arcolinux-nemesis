@@ -2,6 +2,16 @@
 
 ## 2026.12.31
 
+### Website: twelve accent colours
+
+**What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
+
+**Technical Details.**
+- Arc-Dawn and Mauve are dark, so a filled button gets white text there (`html.accent-deep` in `docs/css/style.css`).
+
+**Files Modified.**
+- `docs/*.html`, `docs/css/style.css`, `docs/dist/tailwind.css`
+
 ### Website: new look, dark and light, and corrected facts
 
 **What Changed.** The website has a new look, the same as the coming Kiro website, in a dark and a light version with a button to switch. The addresses of the pages are unchanged. Corrected on the site: the folder is `kiro-desktops`, `DEBUG` is set inside `0-current-choices.sh`, backups end in `-nemesis`, and non-Arch systems get Chadwm. The site now says that the scripts also remove programs.

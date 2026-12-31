@@ -46,6 +46,9 @@ html.light .hover\:text-accent-500:hover,
 html.light .group:hover .group-hover\:text-accent-500 { color: var(--accent-ink); }
 /* On a filled accent button, dark text in both looks */
 html.light .text-slate-950, html.light .aria-pressed\:text-slate-950[aria-pressed="true"], html.light .bg-accent-500, html.light .focus\:bg-accent-500:focus { color: rgb(2 6 23); }
+/* Arc-Dawn and Mauve are dark: white text on a filled button, and a hover that stays dark enough for it */
+html.accent-deep .bg-accent-500, html.accent-deep .focus\:bg-accent-500:focus, html.accent-deep .aria-pressed\:bg-accent-500[aria-pressed="true"] { color: #fff; }
+html.accent-deep .hover\:bg-accent-400:hover { background-color: color-mix(in srgb, rgb(var(--accent-500)) 92%, #fff); }
 html.light .text-amber-100 { color: #78350f; }
 html.light [class*="shadow-black"], html.light .shadow-lg, html.light .shadow-xl, html.light .shadow-2xl { --tw-shadow-color: rgb(15 23 42 / 0.12); --tw-shadow: var(--tw-shadow-colored); }
 html.light :focus-visible { outline-color: var(--accent-ink); }
