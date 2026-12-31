@@ -7,30 +7,94 @@
  */
 
 ::selection {
-  background-color: rgb(var(--accent-400)); /* set by the accent palette script in the page head */
+  background-color: rgb(var(--accent-400)); /* set by the script in src/layout/page.html */
   color: #0f172a;                           /* slate-900 */
 }
 
+/* ── Dark and light ──────────────────────────────────────────────────────────
+   Dark is the look of Kiro. html.light (the sun/moon button) turns the grey scale round, so
+   slate-950 is always the page, slate-900 a card, slate-300 the text. */
+:root {
+  color-scheme: dark;
+  --slate-50: 248 250 252; --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225;
+  --slate-400: 148 163 184; --slate-500: 100 116 139; --slate-600: 71 85 105; --slate-700: 51 65 85;
+  --slate-800: 30 41 59; --slate-900: 15 23 42; --slate-950: 2 6 23;
+}
+html.light {
+  color-scheme: light;
+  --slate-50: 2 6 23; --slate-100: 15 23 42; --slate-200: 30 41 59; --slate-300: 51 65 85;
+  --slate-400: 71 85 105; --slate-500: 85 99 122; --slate-600: 148 163 184; --slate-700: 194 204 217;
+  --slate-800: 222 229 238; --slate-900: 255 255 255; --slate-950: 246 248 251;
+}
+html.light .text-white,
+html.light .hover\:text-white:hover,
+html.light .group:hover .group-hover\:text-white { color: rgb(var(--slate-100)); }
+/* On a photo or a red play button white stays white */
+html.light [class*="bg-black"].text-white, html.light .bg-red-600.text-white { color: #fff; }
+/* The accent colours are too light for text on white: the same colour, dark */
+html.light .text-accent-200,
+html.light .hover\:text-accent-200:hover,
+html.light .group:hover .group-hover\:text-accent-200,
+html.light .text-accent-300,
+html.light .hover\:text-accent-300:hover,
+html.light .group:hover .group-hover\:text-accent-300,
+html.light .text-accent-400,
+html.light .hover\:text-accent-400:hover,
+html.light .group:hover .group-hover\:text-accent-400,
+html.light .text-accent-500,
+html.light .hover\:text-accent-500:hover,
+html.light .group:hover .group-hover\:text-accent-500 { color: var(--accent-ink); }
+/* On a filled accent button, dark text in both looks */
+html.light .text-slate-950, html.light .aria-pressed\:text-slate-950[aria-pressed="true"], html.light .bg-accent-500, html.light .focus\:bg-accent-500:focus { color: rgb(2 6 23); }
+html.light .text-amber-100 { color: #78350f; }
+html.light [class*="shadow-black"], html.light .shadow-lg, html.light .shadow-xl, html.light .shadow-2xl { --tw-shadow-color: rgb(15 23 42 / 0.12); --tw-shadow: var(--tw-shadow-colored); }
+html.light :focus-visible { outline-color: var(--accent-ink); }
+/* The button shows where you go: the sun in the dark look, the moon in the light look */
+.kiro-moon, html.light .kiro-sun { display: none; }
+.kiro-sun, html.light .kiro-moon { display: block; }
+
+/* The menu item of this page */
+[data-menu][aria-current] { color: rgb(var(--slate-50)); font-weight: 600; }
+
 html {
   scroll-behavior: smooth;
+  /* Offset anchor landings so section headings clear the sticky header
+     instead of hiding behind it (~64px nav + breathing room). */
+  scroll-padding-top: 7rem;
 }
 
-/* Avoid single-word "orphans" in paragraphs and balance line lengths in headings. */
+/* Avoid single-word "orphans" in paragraphs and balance line lengths in headings.
+   text-wrap: pretty / balance are in Chrome 114+, Safari 17.4+, Firefox 121+. */
 h1, h2, h3, h4 { text-wrap: balance; }
 p              { text-wrap: pretty;  }
 
-/* Hide the native disclosure triangle on <summary> across browsers. */
+/* Hide the native disclosure triangle on <summary> across browsers.
+   Tailwind's list-none covers Chrome/Firefox; this catches Safari. */
 summary::-webkit-details-marker { display: none; }
 summary { list-style: none; }
 
-/* Stronger, consistent keyboard-focus indicator that matches the accent palette. */
+/* Thin dark scrollbars on code blocks: the browser default (white track, grey
+   thumb with arrow buttons) clashes with the dark terminal look. */
+pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--slate-700)) transparent; /* slate-700 thumb */
+}
+pre::-webkit-scrollbar { height: 6px; width: 6px; }
+pre::-webkit-scrollbar-track { background: transparent; }
+pre::-webkit-scrollbar-thumb { background: rgb(var(--slate-700)); border-radius: 9999px; }
+pre::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent-500)); }
+pre::-webkit-scrollbar-button { display: none; }
+
+/* Stronger, consistent keyboard-focus indicator that matches the accent palette.
+   Skip the default focus ring on mouse clicks but keep it loud for keyboard nav. */
 :focus-visible {
   outline: 2px solid rgb(var(--accent-400));
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Respect "reduce motion": kill transitions, animations, and smooth-scroll. */
+/* Respect "reduce motion": kill transitions, animations, and smooth-scroll for
+   users who ask for it (vestibular comfort / motion sensitivity). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -40,21 +104,21 @@ summary { list-style: none; }
   }
 }
 
-/* Honor an OS "increase contrast" preference. style.css loads after the built
-   Tailwind, so these win at equal specificity. */
+/* Honor an OS "increase contrast" preference: lift muted text + borders so
+   low-vision users get a stronger read automatically, no toggle needed.
+   style.css loads after the built Tailwind, so these win at equal specificity. */
 @media (prefers-contrast: more) {
-  .text-slate-400 { color: rgb(203 213 225); } /* slate-300 */
-  .text-slate-500 { color: rgb(148 163 184); } /* slate-400 */
-  .border-slate-800 { border-color: rgb(71 85 105); } /* slate-600 */
+  .text-slate-400 { color: rgb(var(--slate-300)); } /* slate-300 */
+  .text-slate-500 { color: rgb(var(--slate-400)); } /* slate-400 */
+  .border-slate-800 { border-color: rgb(var(--slate-600)); } /* slate-600 */
 }
 
 /* Manual accessibility toggles (floating widget) — classes set on <html> and
-   persisted in localStorage. */
+   persisted in localStorage. Larger text scales all rem-based sizing; high
+   contrast lifts muted text + borders. These win at equal/greater specificity
+   because style.css loads after the built Tailwind. */
 html.a11y-large { font-size: 18px; }
-html.a11y-contrast .text-slate-400 { color: rgb(226 232 240); } /* slate-200 */
-html.a11y-contrast .text-slate-500 { color: rgb(203 213 225); } /* slate-300 */
-html.a11y-contrast .text-slate-300 { color: rgb(241 245 249); } /* slate-100 */
-html.a11y-contrast .border-slate-800 { border-color: rgb(100 116 139); } /* slate-500 */
-
-/* Render markdown-style code blocks and inline code consistently. */
-code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+html.a11y-contrast .text-slate-400 { color: rgb(var(--slate-200)); } /* slate-200 */
+html.a11y-contrast .text-slate-500 { color: rgb(var(--slate-300)); } /* slate-300 */
+html.a11y-contrast .text-slate-300 { color: rgb(var(--slate-100)); } /* slate-100 */
+html.a11y-contrast .border-slate-800 { border-color: rgb(var(--slate-500)); } /* slate-500 */

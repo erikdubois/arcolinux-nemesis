@@ -1,295 +1,272 @@
 <!doctype html>
+<!-- Made by build.py from src/pages/links.html and src/layout/page.html: edit those, not this file. -->
 <html lang="en" class="scroll-smooth scroll-pt-20">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Links &mdash; ArcoLinux Nemesis</title>
-    <meta name="description" content="The most important links for an Arch Linux beginner: the Installation guide, General recommendations, pacman, the AUR, Arch news, the forums, and more — all on the official ArchWiki and archlinux.org." />
+    <title>Arch reading | ArcoLinux Nemesis</title>
+    <meta name="description" content="The pages of the ArchWiki and the Arch website that help you most, before and after you install Arch Linux." />
     <meta name="theme-color" content="#0f172a" />
-    <link rel="icon" href="assets/branding/logo.png" />
-    <link rel="apple-touch-icon" href="assets/branding/logo.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://erikdubois.github.io/arcolinux-nemesis/links.html" />
-    <meta property="og:title" content="Links — ArcoLinux Nemesis" />
-    <meta property="og:description" content="Essential reading for Arch Linux beginners — the ArchWiki pages and official resources worth reading first." />
-    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/branding/favicon-192.png" />
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://erikdubois.github.io/arcolinux-nemesis/links.html" />
+    <meta property="og:title"       content="Arch reading | ArcoLinux Nemesis" />
+    <meta property="og:description" content="The pages of the ArchWiki and the Arch website that help you most, before and after you install Arch Linux." />
+    <meta property="og:image"       content="https://erikdubois.github.io/arcolinux-nemesis/assets/branding/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card"        content="summary_large_image" />
     <link rel="canonical" href="https://erikdubois.github.io/arcolinux-nemesis/links.html" />
     <link rel="stylesheet" href="dist/tailwind.css" />
+    <!-- Before the first paint: colours, dark or light, and accessibility choices of this visitor. The rest is in assets/js/site.js -->
     <script>
-      window.DEFAULT_ACCENT = 'sky';
-      window.PALETTES = {
-        sky:     { 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
-        gold:    { 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
-        emerald: { 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
-        violet:  { 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
-        rose:    { 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+      const DEFAULT_ACCENT = 'gold';
+
+      const PALETTES = {
+        sky:     { ink: '#075985', 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
+        gold:    { ink: '#92400e', 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
+        emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
+        violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
+        rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
       };
+
+      function applyAccent(name) {
+        const p = PALETTES[name];
+        if (!p) return;
+        for (const [k, v] of Object.entries(p)) {
+          document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
+        }
+        try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
+        document.querySelectorAll('[data-accent]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
+        });
+      }
       (function () {
-        function apply(n) { var p = window.PALETTES[n]; if (!p) return; for (var k in p) document.documentElement.style.setProperty('--accent-' + k, p[k]); }
-        var s = null; try { s = localStorage.getItem('nemesis-accent'); } catch (e) {}
-        apply(s && window.PALETTES[s] ? s : window.DEFAULT_ACCENT);
-        try {
-          if (localStorage.getItem('nemesis-a11y-large') === '1') document.documentElement.classList.add('a11y-large');
-          if (localStorage.getItem('nemesis-a11y-contrast') === '1') document.documentElement.classList.add('a11y-contrast');
-        } catch (e) {}
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        const saved = read('kiro-accent');
+        applyAccent(PALETTES[saved] ? saved : DEFAULT_ACCENT);
+        // Dark is the first look, as on kiroproject.be; light only when the visitor chose the sun.
+        if (read('kiro-theme') === 'light') root.classList.add('light');
+        if (read('kiro-a11y-large') === '1') root.classList.add('a11y-large');
+        if (read('kiro-a11y-contrast') === '1') root.classList.add('a11y-contrast');
       })();
     </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-white">Skip to content</a>
-
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950">
+      Skip to content
+    </a>
     <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        <div class="flex items-center gap-6">
-          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-lg font-semibold tracking-tight" aria-label="ArcoLinux Nemesis home">
-            <img src="assets/branding/logo.png" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
-            <span class="hidden sm:inline">ArcoLinux <span class="text-accent-400">Nemesis</span></span>
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight text-white" aria-label="ArcoLinux Nemesis home">
+            <img src="assets/branding/logo-96.webp" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+            <span class="hidden sm:inline lg:hidden xl:inline">ArcoLinux Nemesis</span>
           </a>
-          <nav class="hidden gap-4 text-sm text-slate-300 lg:flex">
-            <a href="learn.html"           class="hover:text-white">Learn</a>
-            <a href="getting-started.html" class="hover:text-white">Getting started</a>
-            <a href="the-scripts.html"     class="hover:text-white">The scripts</a>
-            <a href="desktops.html"        class="hover:text-white">Desktops</a>
-            <a href="distros.html"         class="hover:text-white">Distros</a>
-            <a href="links.html"           class="font-medium text-white" aria-current="page">Links</a>
+          <nav aria-label="Main menu" class="hidden gap-6 whitespace-nowrap text-base text-slate-300 lg:flex">
+            <a href="desktops.html" data-menu="desktops" class="hover:text-white">Desktops</a>
+            <a href="distros.html" data-menu="distros" class="hover:text-white">Distributions</a>
+            <a href="the-scripts.html" data-menu="the-scripts" class="hover:text-white">The scripts</a>
+            <a href="learn.html" data-menu="learn" class="hover:text-white">Learn</a>
+            <a href="links.html" data-menu="links" aria-current="page" class="hover:text-white">Arch reading</a>
+            <a href="https://kiroproject.be" class="hover:text-white">Kiro</a>
           </nav>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="hidden items-center gap-2 whitespace-nowrap sm:flex" aria-label="Project links">
-            <a href="https://github.com/erikdubois/arcolinux-nemesis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/40 px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-md border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-xs font-medium text-red-200 transition hover:border-red-400/50 hover:bg-red-500/20 hover:text-red-100">
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
-              <span>YouTube</span>
-            </a>
-          </div>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="getting-started.html" class="mr-2 hidden rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-accent-400 sm:inline-flex">Get started</a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" title="Light or dark"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            <svg class="kiro-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="kiro-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <!-- Accent palette switcher (collapsed into a menu) -->
           <div class="relative">
-            <button type="button" data-accent-menu aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" /></svg>
+            <button type="button" data-accent-menu aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+              </svg>
             </button>
             <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
               <div class="flex items-center gap-1.5" role="group" aria-label="Accent color">
-                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color:#38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="gold"    aria-label="Gold accent"    style="background-color:#fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color:#34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color:#a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
-                <button type="button" data-accent="rose"    aria-label="Rose accent"    style="background-color:#fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="gold"    aria-label="Gold accent"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="rose"    aria-label="Rose accent"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
               </div>
             </div>
           </div>
-          <button type="button" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+          <button type="button" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                  class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
           </button>
         </div>
       </div>
       <div id="mobile-menu" class="hidden border-t border-slate-800 lg:hidden">
-        <nav class="mx-auto flex max-w-5xl flex-col gap-1 px-6 py-3 text-sm text-slate-300">
-          <a href="learn.html"           class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">Learn</a>
-          <a href="getting-started.html" class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">Getting started</a>
-          <a href="the-scripts.html"     class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">The scripts</a>
-          <a href="desktops.html"        class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">Desktops</a>
-          <a href="distros.html"         class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">Distros</a>
-          <a href="links.html"           class="rounded-md px-2 py-2 font-medium text-white" aria-current="page">Links</a>
-          <a href="https://github.com/erikdubois/arcolinux-nemesis" target="_blank" rel="noopener noreferrer" class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">GitHub</a>
-          <a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="rounded-md px-2 py-2 hover:bg-slate-800 hover:text-white">YouTube</a>
+        <nav aria-label="Main menu, small screens" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-3 text-base text-slate-300">
+          <a href="getting-started.html" class="rounded-md px-2 py-3 font-semibold text-accent-300 hover:bg-slate-800">Get started</a>
+          <a href="desktops.html" data-menu="desktops" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Desktops</a>
+          <a href="distros.html" data-menu="distros" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Distributions</a>
+          <a href="the-scripts.html" data-menu="the-scripts" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">The scripts</a>
+          <a href="learn.html" data-menu="learn" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Learn</a>
+          <a href="links.html" data-menu="links" aria-current="page" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Arch reading</a>
+          <a href="https://kiroproject.be" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Kiro</a>
         </nav>
       </div>
     </header>
 
     <main id="main-content">
-      <section class="relative overflow-hidden border-b border-slate-800">
-        <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgb(var(--accent-400)/0.12),_transparent_60%)]"></div>
-        <div class="mx-auto max-w-[70.4rem] px-6 py-16 sm:py-20">
-          <p class="text-sm font-semibold uppercase tracking-wider text-accent-400">Links</p>
-          <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Essential reading for Arch beginners</h1>
-          <p class="mt-4 max-w-2xl text-lg text-slate-300">
-            Arch is a do-it-yourself distribution &mdash; you assemble the system, and the
-            <strong class="text-white">ArchWiki</strong> is your manual. These are the pages worth reading first.
-            ArcoLinux Nemesis runs on top of an Arch install you set up with these.
-          </p>
+      <section class="mx-auto max-w-7xl px-6 pb-4 pt-14">
+        <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">Good reading about Arch Linux</h1>
+        <p class="mt-5 max-w-2xl text-lg text-slate-300">You put Arch Linux together yourself, and the ArchWiki is your guide. These pages help you most.</p>
+      </section>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Before and during the installation</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <a href="https://wiki.archlinux.org/title/Installation_guide" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Installation guide</h3><p class="mt-2 text-slate-300">The official steps. Everything else follows from it.</p></a>
+          <a href="https://wiki.archlinux.org/title/Help:Reading" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">How to read the wiki</h3><p class="mt-2 text-slate-300">How commands are written, and what the signs mean.</p></a>
+          <a href="https://wiki.archlinux.org/title/Frequently_asked_questions" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Frequently asked questions</h3><p class="mt-2 text-slate-300">What Arch is, and for whom.</p></a>
+          <a href="https://archlinux.org/download/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Download Arch Linux</h3><p class="mt-2 text-slate-300">The official file for your USB stick.</p></a>
         </div>
       </section>
-
-      <!-- Golden rule callout -->
-      <section class="mx-auto max-w-[70.4rem] px-6 pt-12">
-        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5">
-          <h2 class="font-semibold text-amber-200">The golden rule</h2>
-          <p class="mt-2 text-sm text-slate-300">
-            Before every big system update, skim the <a href="https://archlinux.org/news/" target="_blank" rel="noopener noreferrer" class="text-accent-300 hover:text-accent-200">Arch news</a>.
-            Breaking changes that need manual intervention are announced there first &mdash; reading it saves you from a broken boot.
-          </p>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Understand your system</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <a href="https://wiki.archlinux.org/title/Arch_Linux" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">About Arch Linux</h3><p class="mt-2 text-slate-300">The ideas behind it: simple, and you are in control.</p></a>
+          <a href="https://wiki.archlinux.org/title/Arch_terminology" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Words explained</h3><p class="mt-2 text-slate-300">AUR, pacman and other words you will meet.</p></a>
+          <a href="https://wiki.archlinux.org/title/General_recommendations" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">General recommendations</h3><p class="mt-2 text-slate-300">What to do after the installation.</p></a>
         </div>
       </section>
-
-      <!-- 1. Start here -->
-      <section class="mx-auto max-w-[70.4rem] px-6 py-12">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Start here &mdash; before &amp; during install</h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          <a href="https://wiki.archlinux.org/title/Installation_guide" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Installation guide <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">The official, authoritative step-by-step install. Everything else assumes you&rsquo;ve followed it.</p>
-          </a>
-          <a href="https://wiki.archlinux.org/title/Help:Reading" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Help:Reading <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">How to read the wiki: its conventions, assumptions, and how commands are written. Read this first.</p>
-          </a>
-          <a href="https://wiki.archlinux.org/title/Frequently_asked_questions" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Frequently asked questions <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">What Arch is, who it&rsquo;s for, and the questions every newcomer asks.</p>
-          </a>
-          <a href="https://archlinux.org/download/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Download Arch Linux <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">Get the official ISO and verify it before you write it to a USB stick.</p>
-          </a>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Keep it healthy</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <a href="https://archlinux.org/news/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Arch news</h3><p class="mt-2 text-slate-300">Read it before a big update: sometimes you have to do something by hand.</p></a>
+          <a href="https://wiki.archlinux.org/title/Pacman" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Pacman</h3><p class="mt-2 text-slate-300">The program that installs and updates everything.</p></a>
+          <a href="https://wiki.archlinux.org/title/Arch_User_Repository" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Arch User Repository (AUR)</h3><p class="mt-2 text-slate-300">Packages made by users, and how to use them safely.</p></a>
+          <a href="https://wiki.archlinux.org/title/System_maintenance" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">System maintenance</h3><p class="mt-2 text-slate-300">How to keep your system in good shape for years.</p></a>
         </div>
       </section>
-
-      <!-- 2. Understand -->
-      <section class="border-t border-slate-800 bg-slate-900/30">
-        <div class="mx-auto max-w-[70.4rem] px-6 py-12">
-          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Understand what you&rsquo;re running</h2>
-          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <a href="https://wiki.archlinux.org/title/Arch_Linux" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">Arch Linux &amp; the Arch Way <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">The principles: simplicity, the user is in control, do-it-yourself. Know what you&rsquo;re signing up for.</p>
-            </a>
-            <a href="https://wiki.archlinux.org/title/Arch_terminology" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">Arch terminology <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">The vocabulary you&rsquo;ll meet everywhere: AUR, pacman, split packages, and more.</p>
-            </a>
-            <a href="https://wiki.archlinux.org/title/General_recommendations" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">General recommendations <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">The post-install index: users, GUI, audio, power, fonts. Read it right after installing.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. Keep healthy -->
-      <section class="mx-auto max-w-[70.4rem] px-6 py-12">
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Keep your system healthy</h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          <a href="https://wiki.archlinux.org/title/Pacman" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">pacman <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">The package manager. Learn this first &mdash; everything else builds on it.</p>
-          </a>
-          <a href="https://wiki.archlinux.org/title/Arch_User_Repository" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Arch User Repository (AUR) <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">Community packages, and how to use them safely.</p>
-          </a>
-          <a href="https://wiki.archlinux.org/title/System_maintenance" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">System maintenance <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">How to keep a rolling-release install stable and healthy over time.</p>
-          </a>
-          <a href="https://archlinux.org/news/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-            <h3 class="flex items-center justify-between font-semibold text-white">Arch news <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-            <p class="mt-2 text-sm text-slate-400">Read before big updates &mdash; changes needing manual intervention are posted here first.</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- 4. Help & give back -->
-      <section class="border-t border-slate-800 bg-slate-900/30">
-        <div class="mx-auto max-w-[70.4rem] px-6 py-12">
-          <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Get help &amp; give back</h2>
-          <div class="mt-8 grid gap-4 sm:grid-cols-2">
-            <a href="https://bbs.archlinux.org/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">Arch Linux Forums <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">The official place to ask &mdash; after you&rsquo;ve searched the wiki and the forum first.</p>
-            </a>
-            <a href="https://wiki.archlinux.org/title/Code_of_conduct" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">Code of conduct <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">How the community works &mdash; read it before posting on the forums or bug tracker.</p>
-            </a>
-            <a href="https://wiki.archlinux.org/title/Getting_involved" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">Getting involved <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">Give back: report bugs, improve the wiki, help with packaging.</p>
-            </a>
-            <a href="https://wiki.archlinux.org/title/Main_page" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-800 bg-slate-950/50 p-6 transition hover:border-accent-500/50 hover:bg-slate-900">
-              <h3 class="flex items-center justify-between font-semibold text-white">ArchWiki (home) <span class="text-accent-400 transition group-hover:translate-x-0.5">&#8599;</span></h3>
-              <p class="mt-2 text-sm text-slate-400">Bookmark it. Almost every answer about Arch starts here.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="mx-auto max-w-[70.4rem] px-6 py-16">
-        <div class="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 class="text-xl font-bold tracking-tight">Ready to make it yours?</h2>
-            <p class="mt-2 text-sm text-slate-400">Once Arch is installed, Nemesis takes it from bare to your setup.</p>
-          </div>
-          <a href="getting-started.html" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent-500 px-5 py-2.5 font-semibold text-white hover:bg-accent-400">Get started</a>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 pb-20 pt-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Get help, and help others</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <a href="https://bbs.archlinux.org/" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Arch Linux forums</h3><p class="mt-2 text-slate-300">Search first, then ask.</p></a>
+          <a href="https://wiki.archlinux.org/title/Code_of_conduct" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Code of conduct</h3><p class="mt-2 text-slate-300">How people talk to each other there.</p></a>
+          <a href="https://wiki.archlinux.org/title/Getting_involved" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">Getting involved</h3><p class="mt-2 text-slate-300">Report a mistake, or make the wiki better.</p></a>
+          <a href="https://wiki.archlinux.org/title/Main_page" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-slate-800 bg-slate-900 p-5 hover:border-slate-600"><h3 class="text-xl font-semibold text-white">The ArchWiki</h3><p class="mt-2 text-slate-300">Almost every answer about Arch is here.</p></a>
         </div>
       </section>
     </main>
 
     <footer class="border-t border-slate-800">
-      <div class="mx-auto max-w-[70.4rem] px-6 py-12">
-        <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div>
             <a href="index.html" class="inline-flex items-center gap-2" aria-label="ArcoLinux Nemesis home">
-              <img src="assets/branding/logo.png" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
-              <span class="text-lg font-semibold tracking-tight text-white">ArcoLinux <span class="text-accent-400">Nemesis</span></span>
+              <img src="assets/branding/logo-96.webp" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
+              <span class="text-lg font-semibold tracking-tight text-white">ArcoLinux Nemesis</span>
             </a>
-            <p class="mt-3 text-sm text-slate-400">Bash scripts to install, configure, and personalize any Linux &mdash; by Erik Dubois, creator of Kiro.</p>
-            <p class="mt-3 text-xs text-slate-500">Read before you run. Use at your own risk.</p>
+            <p class="mt-3 text-sm text-slate-400">Scripts that turn a fresh Linux into your Linux. By Erik Dubois, the maker of ArcoLinux and Kiro.</p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-accent-400">Learn</p>
+            <p class="font-semibold text-white">Nemesis</p>
             <ul class="mt-3 space-y-2 text-sm text-slate-400">
-              <li><a href="learn.html" class="hover:text-white">Learning hub</a></li>
-              <li><a href="getting-started.html" class="hover:text-white">Getting started</a></li>
-              <li><a href="the-scripts.html" class="hover:text-white">The scripts</a></li>
+              <li><a href="getting-started.html" class="hover:text-white">Get started</a></li>
               <li><a href="desktops.html" class="hover:text-white">Desktops</a></li>
-              <li><a href="distros.html" class="hover:text-white">Distros</a></li>
-              <li><a href="links.html" class="hover:text-white">Links</a></li>
+              <li><a href="distros.html" class="hover:text-white">Distributions</a></li>
+              <li><a href="the-scripts.html" class="hover:text-white">The scripts</a></li>
+              <li><a href="learn.html" class="hover:text-white">Learn</a></li>
+              <li><a href="links.html" class="hover:text-white">Arch reading</a></li>
             </ul>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-accent-400">Project</p>
+            <p class="font-semibold text-white">More from us</p>
             <ul class="mt-3 space-y-2 text-sm text-slate-400">
-              <li><a href="https://github.com/erikdubois/arcolinux-nemesis" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub repo</a></li>
-              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
+              <li><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">Kiro</a></li>
+              <li><a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">KiroTux</a></li>
+              <li><a href="https://kirodubes.github.io/ohmychadwm/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ohmychadwm</a></li>
+              <li><a href="https://kirodubes.github.io/archlinux-tweak-tool/" target="_blank" rel="noopener noreferrer" class="hover:text-white">ArchLinux Tweak Tool</a></li>
               <li><a href="https://www.erikdubois.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">erikdubois.be</a></li>
             </ul>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-accent-400">Support</p>
+            <p class="font-semibold text-white">Follow and support</p>
             <ul class="mt-3 space-y-2 text-sm text-slate-400">
-              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
+              <li><a href="https://github.com/erikdubois/arcolinux-nemesis" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
               <li><a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ko-fi</a></li>
               <li><a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="hover:text-white">Patreon</a></li>
+              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
             </ul>
           </div>
         </div>
-        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-500">
-          &copy; 2026 Erik Dubois &middot; ArcoLinux Nemesis &middot;
-          <a href="https://www.erikdubois.be" class="hover:text-white">erikdubois.be</a>
-        </div>
+        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">&copy; 2026 Erik Dubois &middot; ArcoLinux Nemesis</div>
       </div>
     </footer>
 
-    <div id="zoom-overlay" role="dialog" aria-modal="true" aria-label="Image preview" class="hidden fixed inset-0 z-50 cursor-zoom-out bg-slate-950/85 p-6 backdrop-blur-sm">
-      <img id="zoom-image" src="" alt="" class="m-auto block max-h-[90vh] max-w-[95vw] rounded-xl shadow-2xl shadow-black/50" />
-    </div>
-    <button type="button" data-back-to-top aria-label="Back to top" style="display:none" class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" /></svg>
+    <!-- Back to top -->
+    <button type="button" data-back-to-top aria-label="Back to top" style="display:none"
+            class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
     </button>
+
+    <!-- Accessibility controls (floating) -->
     <div class="fixed bottom-4 right-4 z-50">
-      <button type="button" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+      <button type="button" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/>
+        </svg>
       </button>
       <div id="a11y-menu" class="absolute bottom-14 right-0 hidden w-56 rounded-xl border border-slate-800 bg-slate-900 p-3 shadow-xl shadow-black/40">
         <p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-accent-400">Accessibility</p>
-        <button type="button" data-a11y-toggle="large" aria-pressed="false" class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800"><span>Larger text</span><span data-a11y-state class="text-xs font-medium text-slate-500">Off</span></button>
-        <button type="button" data-a11y-toggle="contrast" aria-pressed="false" class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800"><span>High contrast</span><span data-a11y-state class="text-xs font-medium text-slate-500">Off</span></button>
+        <button type="button" data-a11y-toggle="large" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Larger text</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
+        <button type="button" data-a11y-toggle="contrast" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>High contrast</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
       </div>
     </div>
-    <script src="assets/site.js" defer></script>
+
+    <!-- Picture viewer -->
+    <div id="zoom-overlay"
+         role="dialog" aria-modal="true" aria-label="Image preview"
+         class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm">
+      <!-- Close on backdrop click -->
+      <div class="absolute inset-0 cursor-zoom-out" id="zoom-backdrop"></div>
+      <!-- Image -->
+      <img id="zoom-image" src="" alt=""
+           class="relative m-auto block max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl shadow-black/50 select-none pointer-events-none" />
+      <!-- Prev -->
+      <button type="button" id="zoom-prev" aria-label="Previous image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <!-- Next -->
+      <button type="button" id="zoom-next" aria-label="Next image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <!-- Close -->
+      <button type="button" id="zoom-close" aria-label="Close"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <!-- Counter -->
+      <p id="zoom-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-slate-400"></p>
+    </div>
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>

@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026.12.31
+
+### Website: new look, dark and light, and corrected facts
+
+**What Changed.** The website has a new look, the same as the coming Kiro website, in a dark and a light version with a button to switch. The addresses of the pages are unchanged. Corrected on the site: the folder is `kiro-desktops`, `DEBUG` is set inside `0-current-choices.sh`, backups end in `-nemesis`, and non-Arch systems get Chadwm. The site now says that the scripts also remove programs.
+
+**Technical Details.**
+- `docs/` holds only the built site: the pages, `assets/`, `css/`, `dist/tailwind.css`, `robots.txt` and `sitemap.xml`. The source and build tools are kept outside this repo, so the old Node tooling is removed from `docs/`.
+- Screenshots are webp now. The script is at `assets/js/site.js`.
+- `CLAUDE.md` now names the folder `kiro-desktops`.
+
+**Files Modified.**
+- `docs/*.html`, `docs/css/style.css`, `docs/dist/tailwind.css`, `docs/sitemap.xml`
+- `docs/assets/` (new webp screenshots, branding and `js/site.js`; old PNG/JPG files and `site.js` removed)
+- `docs/build-css.sh`, `docs/package.json`, `docs/package-lock.json`, `docs/tailwind.config.js`, `docs/tailwind.input.css` (removed)
+- `CLAUDE.md`, `CHANGELOG.md`
+
 ## 2026.11.05
 
 ### New: scripts/create-qemu-desktop-vm.sh — one QEMU VM per desktop

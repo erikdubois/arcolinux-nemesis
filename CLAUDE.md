@@ -13,7 +13,7 @@ ArcoLinux Nemesis is a Bash-based system automation framework that installs, con
 bash 0-current-choices.sh
 
 # Interactive desktop environment selection
-bash arcolinux-desktops/1-install-desktops.sh
+bash kiro-desktops/1-install-desktops.sh
 
 # Interactive utility tools selection
 bash scripts/1-install-scripts.sh
@@ -46,7 +46,7 @@ Scripts are enabled/disabled simply by commenting or uncommenting lines in `0-cu
 - **`common/handle.sh`** — Per-distro handlers called after OS detection. Contains `handle_<distroname>()` functions for distro-specific fixups.
 - **`0-current-choices.sh`** — Main orchestrator: OS detection → repo setup → system update → distro handler → numbered pipeline.
 - **`personal/`** — Scripts numbered 900–999 that apply the author's personal dotfiles, themes, and application configs.
-- **`arcolinux-desktops/`** — One script per desktop environment (awesome.sh, chadwm.sh, plasma.sh, etc.) with an interactive menu launcher.
+- **`kiro-desktops/`** — One script per desktop environment (awesome.sh, chadwm.sh, plasma.sh, etc.) with an interactive menu launcher.
 
 ### OS Detection
 
