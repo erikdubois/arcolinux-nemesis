@@ -123,6 +123,17 @@
 **Files Modified.**
 - `105-install-dev-tooling.sh`, `personal/990-skel.sh`, `CHANGELOG.md`
 
+### Tools for a work computer are off
+
+**What Changed.** Node.js, npm, GitHub CLI, sshpass, codespell, ruff, flake8 and pylint are no longer installed. They are only useful on a computer where you build and publish. They stay in the lists with a `#` in front and the note `work computer`.
+
+**Technical Details.**
+- For a new work computer: `grep -n "work computer" 1*.sh` shows them, remove the `#` in front of the ones you want.
+- The two lists in step 105 are arrays now, because a `#` line inside a command with `\` line endings cuts the command off.
+
+**Files Modified.**
+- `105-install-dev-tooling.sh`, `110-install-core-software.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

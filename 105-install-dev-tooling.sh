@@ -14,8 +14,9 @@
 # Purpose
 # - Install the developer / workflow tooling accreted on Erik's Kiro dev box that core nemesis software did not cover
 # - Lens: building and maintaining the Kiro ISO + nemesis_repo, plus the daily content/dev flow
-# - Must-have set: ISO/chroot tooling, mirror ranking, gh, sshpass, codespell, fd, inxi, obs-studio, ffmpeg, whisper-cpp, imagemagick
+# - Must-have set: ISO/chroot tooling, mirror ranking, fd, inxi, obs-studio, ffmpeg, whisper-cpp, imagemagick
 # - Nice-to-have set: pacman/repo helpers, monitors, terminal QoL, theming + content-pipeline extras (trim to taste)
+# - Off, marked "work computer": remove the # on a computer where you build and publish. In step 110 too: flake8, pylint, ruff
 # Why:
 # - These tools drifted onto the dev box one-by-one; bootstrapping a fresh box should pull them in automatically
 ##################################################################################################################################
@@ -31,35 +32,39 @@ pause_if_debug
 
 # Must-have: core to building/maintaining the Kiro ISO + repo and the daily flow
 install_dev_tooling_must_have() {
-    install_packages \
-        arch-install-scripts \
-        reflector \
-        github-cli \
-        sshpass \
-        codespell \
-        fd \
-        inxi \
-        obs-studio \
-        ffmpeg \
-        whisper-cpp-git \
+    local pkgs=(
+        arch-install-scripts
+        reflector
+        #github-cli  # work computer
+        #sshpass  # work computer
+        #codespell  # work computer
+        fd
+        inxi
+        obs-studio
+        ffmpeg
+        whisper-cpp-git
         imagemagick
+    )
+    install_packages "${pkgs[@]}"
 }
 
 # Nice-to-have: quality-of-life dev tooling (comment out anything you don't want)
 install_dev_tooling_nice_to_have() {
-    install_packages \
-        pkgfile \
-        pacquery \
-        arch-rebuild-order \
-        nodejs \
-        npm \
-        ncdu \
-        glances \
-        tmux \
-        sysz \
-        tldr \
-        ripgrep-all \
+    local pkgs=(
+        pkgfile
+        pacquery
+        arch-rebuild-order
+        #nodejs  # work computer
+        #npm  # work computer
+        ncdu
+        glances
+        tmux
+        sysz
+        tldr
+        ripgrep-all
         yt-dlp
+    )
+    install_packages "${pkgs[@]}"
 
     # X11-only: xclip is the X clipboard, gpick picks colours through X11.
     if has_x11_session; then

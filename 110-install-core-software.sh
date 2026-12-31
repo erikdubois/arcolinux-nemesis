@@ -105,7 +105,7 @@ install_core_packages() {
         file-roller
         firefox
         fish
-        python-flake8
+        #python-flake8  # work computer
         font-manager
         gcolor3
         gimp
@@ -136,14 +136,14 @@ install_core_packages() {
         oh-my-zsh-git
         pacmanlogviewer
         polkit-gnome
-        python-pylint
+        #python-pylint  # work computer
         python-pywal
         pv
         qbittorrent
         rate-mirrors
         resources
         ripgrep
-        ruff
+        #ruff  # work computer
         rsync
         shortwave
         smartmontools
