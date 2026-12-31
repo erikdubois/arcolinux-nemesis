@@ -35,7 +35,6 @@ install_non_plasma_packages() {
             networkmanager
             pavucontrol
             playerctl
-            surfn-icons-git
         )
 
         install_packages "${pkgs[@]}"
@@ -171,7 +170,7 @@ install_core_packages() {
         vivaldi
         vivaldi-ffmpeg-codecs
         vlc
-        vlc-plugins-all
+        vlc-plugins-extra
         wd719x-firmware
         wget
         xdg-user-dirs

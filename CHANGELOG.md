@@ -90,6 +90,17 @@
 **Files Modified.**
 - `personal/900-install-personal-settings-folders.sh`, `CHANGELOG.md`
 
+### Fewer icon themes and VLC plugins
+
+**What Changed.** Nemesis no longer adds other Surfn icon themes: the Surfn Kiro icons are enough. VLC gets the plugins we use instead of all of them, the same set as on Kiro.
+
+**Technical Details.**
+- `surfn-icons-git` is out of steps 100 and 110, the two Surfn Plasma themes are out of 500. `surfn-kiro-icons-git` comes with `kiro-dot-files`. Step 400, all Surfn icons, stays and is off.
+- `vlc-plugins-extra` replaces `vlc-plugins-all`. VLC itself brings the basic plugins, video output and sound. No longer installed: visualizations, network shares through SMB, making H.264 and H.265 files, JACK, FireWire, GStreamer, FluidSynth, SVG, notifications and the password store.
+
+**Files Modified.**
+- `100-install-nemesis-software.sh`, `110-install-core-software.sh`, `500-plasma.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

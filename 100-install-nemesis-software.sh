@@ -14,7 +14,7 @@
 # Purpose
 # - Install Erik's core Nemesis software set from nemesis_repo
 # - Includes archlinux-tweak-tool, alacritty-tweak-tool, archlinux-logout, edu-* themes and configs
-# - Adds icon themes (neo-candy, surfn), rofi + rofi-themes, flameshot, wttr, lastpass, gittyup, hardcode-fixer
+# - Adds the neo-candy icon theme, rofi + rofi-themes, flameshot, wttr, lastpass, gittyup, hardcode-fixer
 # - Ensure a readable vconsole font exists before installing
 # - Install pamac-aur on non-Manjaro systems (avoids conflict with Manjaro's bundled pamac)
 ##################################################################################################################################
@@ -48,7 +48,6 @@ install_nemesis_software() {
         neo-candy-icons-git \
         rofi \
         sparklines-git \
-        surfn-icons-git \
         wttr
 
     # Avoid pamac conflict on Manjaro
