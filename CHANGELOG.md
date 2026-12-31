@@ -47,6 +47,16 @@
 - `scripts/install-virtualbox-for-linux.sh`, `scripts/install-virtualbox-recommended-config.txt`, `CHANGELOG.md`
 - `personal/940-virtual-machines.sh`, `personal/install-qemu.sh`, `personal/install-virtualbox-for-linux.sh` (removed)
 
+### Kiro TWM Tweak Tool is installed too
+
+**What Changed.** `101-install-kiro-packages.sh` also installs the free Kiro TWM Tweak Tool: resolution, wallpaper, theme, gaps and borders for the X11 tiling window managers.
+
+**Technical Details.**
+- Only when an X11 session is installed (`has_x11_session`). It does not conflict with the Premium edition.
+
+**Files Modified.**
+- `101-install-kiro-packages.sh`, `test-validation.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

@@ -17,6 +17,7 @@
 #   shells, variety-config, xfce, powermenu, plymouth-theme-kiro-logo
 # - Kiro apps used to build/run Kiro: iso-builder, assistant, news
 # - Virtual Machine Tweak Tool: sets up QEMU or VirtualBox when the user wants it (already on Kiro)
+# - Kiro TWM Tweak Tool: only when there is an X11 session
 # - Kiro icon themes: neo-candy variants (arc, arc-mint-grey/red, qogir, tela) and papirus-dark-tela variants
 # - kiro-system-files installed separately (dry-run + guarded) since it overwrites /etc and may conflict
 ##################################################################################################################################
@@ -65,6 +66,11 @@ install_kiro_packages() {
         log_warn "kirotux-thunar installed - keeping it, skipping kiro-xfce"
     else
         pkgs+=(kiro-xfce)
+    fi
+
+    # The free app for the X11 tiling window managers: no use on a Wayland-only system
+    if has_x11_session; then
+        pkgs+=(kiro-twm-tweak-tool)
     fi
 
     install_packages "${pkgs[@]}"
