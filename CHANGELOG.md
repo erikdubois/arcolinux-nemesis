@@ -23,6 +23,16 @@
 **Files Modified.**
 - `personal/install-qemu.sh`, `scripts/install-qemu.sh`, `CHANGELOG.md`
 
+### LAMP: phpMyAdmin and WordPress are added to Apache
+
+**What Changed.** `scripts/install-lamp.sh` now adds the `Include` lines for phpMyAdmin and WordPress to the Apache configuration. Before, they were skipped, so `/phpmyadmin` and `/wordpress` were not set up.
+
+**Technical Details.**
+- Same swapped arguments of `append_line_if_missing_root` as in the QEMU scripts.
+
+**Files Modified.**
+- `scripts/install-lamp.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
