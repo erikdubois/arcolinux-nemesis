@@ -13,6 +13,16 @@
 **Files Modified.**
 - `0-current-choices.sh`, `common/common.sh`, `CLAUDE.md`, `CHANGELOG.md`
 
+### QEMU: the KVM module line is written to kvm.conf
+
+**What Changed.** The optional nested KVM step in both `install-qemu.sh` scripts now really adds `kvm_intel` or `kvm_amd` to `/etc/modules-load.d/kvm.conf`.
+
+**Technical Details.**
+- `append_line_if_missing_root` takes the file first, then the line. The two were swapped, so the helper looked for a file named `kvm_intel` and skipped.
+
+**Files Modified.**
+- `personal/install-qemu.sh`, `scripts/install-qemu.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
