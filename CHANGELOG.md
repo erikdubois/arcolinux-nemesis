@@ -101,6 +101,17 @@
 **Files Modified.**
 - `100-install-nemesis-software.sh`, `110-install-core-software.sh`, `500-plasma.sh`, `CHANGELOG.md`
 
+### /etc/environment is left alone
+
+**What Changed.** Step 900 no longer writes to `/etc/environment`. ArchLinux Tweak Tool and our premium apps set the theme and the editor now. Before, a forced `GTK_THEME` stopped programs from following a theme change on the desktop.
+
+**Technical Details.**
+- `QT_QPA_PLATFORMTHEME`, `QT_STYLE_OVERRIDE`, `GTK_THEME`, `EDITOR` and `BROWSER` are not set or removed any more, so what is in the file stays.
+- The backup to `/etc/environment-nemesis` is gone too: nothing in Nemesis changes the file.
+
+**Files Modified.**
+- `personal/900-install-personal-settings-folders.sh`, `0-current-choices.sh`, `CLAUDE.md`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.

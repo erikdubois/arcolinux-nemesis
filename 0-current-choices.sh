@@ -158,11 +158,7 @@ run_backup_operations() {
     # Preserve the original pacman.conf for the Nemesis workflow.
     backup_file_once /etc/pacman.conf /etc/pacman.conf-nemesis
 
-    # Back up the current environment file before any changes are made.
-    backup_file_once /etc/environment /etc/environment-nemesis
-    
-    # This file is used to set global environment variables, and Nemesis may add entries here. 
-    # Keeping a backup allows for easy restoration if needed.
+    # Step 900 replaces the nano settings.
     backup_file_once /etc/nanorc /etc/nanorc-nemesis
 
     # The nsswitch.conf file is critical for system name resolution and other services. 

@@ -70,7 +70,7 @@ bootstrap trust via keyserver `--recv-keys` + `--lsign-key`, then install
 
 ### Backup Pattern
 
-`backup_file_once` in `common/common.sh` saves originals with a `.nemesis` suffix before overwriting. This applies to `/etc/pacman.conf`, `/etc/environment`, mirrorlist, etc.
+`backup_file_once` in `common/common.sh` saves originals with a `.nemesis` suffix before overwriting. This applies to `/etc/pacman.conf`, mirrorlist, etc.
 
 ### Debug Mode
 
