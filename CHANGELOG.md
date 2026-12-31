@@ -40,11 +40,10 @@
 **Technical Details.**
 - `virtual-machine-tweak-tool` is in the list of `101-install-kiro-packages.sh`; `pacman --needed` skips it where it is installed.
 - `930-real-metal.sh` no longer copies the VirtualBox template to `~/VirtualBox VMs`. It still sets the screen resolution inside a virtual machine.
-- `scripts/install-qemu.sh` and `scripts/install-virtualbox-for-linux.sh` stay for the menu. The VirtualBox one now uses `modprobe -a`: without it only `vboxdrv` was loaded, and the two network modules came after a reboot.
 
 **Files Modified.**
 - `0-current-choices.sh`, `101-install-kiro-packages.sh`, `personal/930-real-metal.sh`, `test-validation.sh`
-- `scripts/install-virtualbox-for-linux.sh`, `scripts/install-virtualbox-recommended-config.txt`, `CHANGELOG.md`
+- `CHANGELOG.md`
 - `personal/940-virtual-machines.sh`, `personal/install-qemu.sh`, `personal/install-virtualbox-for-linux.sh` (removed)
 
 ### Kiro TWM Tweak Tool is installed too
@@ -66,6 +65,20 @@
 
 **Files Modified.**
 - `101-install-kiro-packages.sh`, `CHANGELOG.md`
+
+### QEMU and VirtualBox scripts removed
+
+**What Changed.** The scripts that installed QEMU and VirtualBox on Arch are gone, with their notes, both machine templates and the script that made one virtual machine per desktop. Virtual Machine Tweak Tool does this work now. The website says so too.
+
+**Technical Details.**
+- `reload_firewalld_for_libvirt` and `bind_virbr0_to_libvirt_zone` are gone from `common/common.sh`: only the QEMU script used them, and the app takes care of the firewall itself.
+- Kept: the checks for running inside a virtual machine, and the QEMU scripts for Debian, Ubuntu and other non-Arch systems, where the app does not work.
+
+**Files Modified.**
+- `common/common.sh`, `docs/the-scripts.html`, `CHANGELOG.md`
+- `scripts/install-qemu.sh`, `scripts/install-qemu-recommended-config.txt`, `scripts/create-qemu-desktop-vm.sh` (removed)
+- `scripts/install-virtualbox-for-linux.sh`, `scripts/install-virtualbox-recommended-config.txt` (removed)
+- `personal/settings/qemu-template/`, `personal/settings/virtualbox-template/` (removed)
 
 ### Website: twelve accent colours
 
