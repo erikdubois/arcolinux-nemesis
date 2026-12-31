@@ -19,7 +19,7 @@ copy_skel_to_home() {
 
     log_section "Final SKEL configuration"
 
-    echo "Copying all files and folders from /etc/skel to HOME"
+    echo "Copying what is missing in HOME from /etc/skel - existing files stay"
     echo "First we make a backup of ~/.config"
     echo "Wait for it ...."
 
@@ -30,8 +30,10 @@ copy_skel_to_home() {
         cp -Rf "${HOME}/.config" "${backup_dir}"
     fi
 
-    log_subsection "Copying /etc/skel to HOME"
-    cp -arf /etc/skel/. "${HOME}/"
+    log_subsection "Copying missing files from /etc/skel to HOME"
+    # Keep existing files: overwriting them resets the theme and settings of the user.
+    # Not -a: that also gives existing folders, HOME included, the permissions of /etc/skel.
+    cp -r --update=none /etc/skel/. "${HOME}/"
 }
 
 copy_skel_to_home

@@ -112,6 +112,17 @@
 **Files Modified.**
 - `personal/900-install-personal-settings-folders.sh`, `0-current-choices.sh`, `CLAUDE.md`, `CHANGELOG.md`
 
+### Your settings stay, and Whisper without PyTorch
+
+**What Changed.** Step 990 copies only the files from `/etc/skel` that are missing in your home folder. Before, it overwrote existing ones, so a theme you had chosen was reset. Step 105 installs only `whisper-cpp-git` for speech to text, which saves more than 2 GB.
+
+**Technical Details.**
+- `cp -r --update=none` replaces `cp -arf`. Without `-a` the permissions of folders that exist, the home folder included, stay as they are. The backup of `~/.config` is still made.
+- `python-openai-whisper` pulled in PyTorch and Intel MKL. Install it yourself if a script needs the Python command `whisper`.
+
+**Files Modified.**
+- `105-install-dev-tooling.sh`, `personal/990-skel.sh`, `CHANGELOG.md`
+
 ### Website: twelve accent colours
 
 **What Changed.** The palette button of the website has twelve colours instead of five, the same as the Kiro website: Orange, Lime, Cyan, Pink, Silver, Arc-Dawn and Mauve are new.
